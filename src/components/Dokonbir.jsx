@@ -305,6 +305,9 @@ const saveEdit = (index) => {
 };
 
 const deleteItem = (index) => {
+  const confirmDelete = window.confirm("malumot ochvotyuuuuuuuuuuuuu");
+  if (!confirmDelete) return; // agar foydalanuvchi Yo'q desa, hech narsa qilinmaydi
+
   const newItems = items.filter((_, i) => i !== index);
   setItems(newItems);
   localStorage.setItem("cart", JSON.stringify(newItems));
@@ -378,9 +381,8 @@ const deleteItem = (index) => {
               <div className="card p-3">
                <div className=" d-flex justify-content-between">
                  <h5>SAVAT</h5>
-                 <p className="px-2" style={{cursor:"pointer"}}>🗑️</p>
                </div>
-                <table className="table table-sm mt-3">
+                <table className="table table-sm  mt-3">
                   <thead>
                     <tr>
                       <th>Mahsulot</th>
@@ -423,7 +425,7 @@ const deleteItem = (index) => {
               type="number"
               value={editPrice}
               onChange={(e) => setEditPrice(e.target.value)}
-              className="form-control"
+              className="form-control" style={{ width: "100px" }}
             />
           </td>
 
@@ -433,7 +435,7 @@ const deleteItem = (index) => {
               type="number"
               value={editQty}
               onChange={(e) => setEditQty(e.target.value)}
-              className="form-control"
+              className="form-control" style={{ width: "100px" }}
             />
           </td>
 
@@ -455,10 +457,9 @@ const deleteItem = (index) => {
           <td>{i.quantity}</td>
           <td>{(i.price * i.quantity).toLocaleString()}</td>
 
-          {/* Edit/O‘chirish */}
           <td>
             <button className="btn btn-warning btn-sm me-1" onClick={() => startEdit(idx)}>
-              Edit
+            ✏️
             </button>
             <button className="btn btn-danger btn-sm" onClick={() => deleteItem(idx)}>
               🗑️
